@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alimentación Infantil: Nutriendo Emociones</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Kalam', cursive;
+            background-color: #fdf5e6; /* Un tono un pelín más cálido tipo papel */
+            color: #2c2c2c;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden !important;
+        }
+
+        /* LIENZO GRANDE PARA QUE NO ESTÉ ACHUCHADO (1600x1000) */
+        #lienzo {
+            position: absolute;
+            width: 1600px;
+            height: 1000px; 
+            transform-origin: center center;
+        }
+
+        /* FONDO DE 120 ICONOS */
+        .decoracion-fondo { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none;}
+        .decoracion-fondo i { position: absolute; color: rgba(255, 152, 0, 0.12); font-size: 2.5rem; }
+        
+        .ic-1 { top: 5%; left: 5%; transform: rotate(15deg); } .ic-2 { top: 8%; left: 20%; transform: rotate(-25deg); } .ic-3 { top: 4%; left: 40%; transform: rotate(40deg); } .ic-4 { top: 12%; left: 60%; transform: rotate(-10deg); } .ic-5 { top: 5%; left: 80%; transform: rotate(5deg); }
+        .ic-6 { top: 15%; left: 90%; transform: rotate(30deg); } .ic-7 { top: 25%; left: 10%; transform: rotate(-20deg); } .ic-8 { top: 20%; left: 30%; transform: rotate(15deg); } .ic-9 { top: 28%; left: 50%; transform: rotate(-45deg); } .ic-10 { top: 22%; left: 70%; transform: rotate(25deg); }
+        .ic-11 { top: 30%; left: 85%; transform: rotate(-15deg); } .ic-12 { top: 45%; left: 5%; transform: rotate(35deg); } .ic-13 { top: 40%; left: 25%; transform: rotate(-5deg); } .ic-14 { top: 50%; left: 45%; transform: rotate(20deg); } .ic-15 { top: 35%; left: 65%; transform: rotate(-30deg); }
+        .ic-16 { top: 48%; left: 80%; transform: rotate(10deg); } .ic-17 { top: 42%; left: 95%; transform: rotate(-15deg); } .ic-18 { top: 60%; left: 12%; transform: rotate(20deg); } .ic-19 { top: 55%; left: 35%; transform: rotate(-40deg); } .ic-20 { top: 65%; left: 55%; transform: rotate(10deg); }
+        .ic-21 { top: 58%; left: 75%; transform: rotate(25deg); } .ic-22 { top: 68%; left: 90%; transform: rotate(-15deg); } .ic-23 { top: 75%; left: 5%; transform: rotate(30deg); } .ic-24 { top: 85%; left: 20%; transform: rotate(-20deg); } .ic-25 { top: 80%; left: 40%; transform: rotate(10deg); }
+        .ic-26 { top: 90%; left: 60%; transform: rotate(-35deg); } .ic-27 { top: 78%; left: 80%; transform: rotate(15deg); } .ic-28 { top: 88%; left: 95%; transform: rotate(-25deg); } .ic-29 { top: 18%; left: 50%; transform: rotate(20deg); } .ic-30 { top: 38%; left: 15%; transform: rotate(-10deg); }
+        .ic-31 { top: 70%; left: 45%; transform: rotate(-30deg); } .ic-32 { top: 82%; left: 70%; transform: rotate(15deg); } .ic-33 { top: 12%; left: 35%; transform: rotate(-20deg); } 
+        
+        /* DESPEJADOS DE LA ZONA DERECHA PARA EVITAR AMONTONAMIENTO */
+        .ic-34 { top: 5%; left: 45%; transform: rotate(25deg); } 
+        .ic-55 { top: 95%; left: 35%; transform: rotate(-30deg); } 
+        
+        .ic-35 { top: 25%; left: 65%; transform: rotate(-15deg); }
+        .ic-36 { top: 62%; left: 5%; transform: rotate(30deg); } .ic-37 { top: 32%; left: 80%; transform: rotate(-10deg); } .ic-38 { top: 15%; left: 15%; transform: rotate(20deg); } .ic-39 { top: 85%; left: 85%; transform: rotate(-35deg); } .ic-40 { top: 72%; left: 25%; transform: rotate(10deg); }
+        .ic-41 { top: 5%; left: 55%; transform: rotate(20deg); } .ic-42 { top: 45%; left: 55%; transform: rotate(-15deg); } .ic-43 { top: 95%; left: 10%; transform: rotate(35deg); } .ic-44 { top: 95%; left: 40%; transform: rotate(-20deg); } .ic-45 { top: 92%; left: 75%; transform: rotate(10deg); }
+        .ic-46 { top: 35%; left: 35%; transform: rotate(-25deg); } .ic-47 { top: 55%; left: 65%; transform: rotate(15deg); } .ic-48 { top: 65%; left: 30%; transform: rotate(-10deg); } .ic-49 { top: 10%; left: 75%; transform: rotate(30deg); } .ic-50 { top: 85%; left: 55%; transform: rotate(-20deg); }
+        .ic-51 { top: 30%; left: 5%; transform: rotate(-10deg); } .ic-52 { top: 75%; left: 55%; transform: rotate(25deg); } .ic-53 { top: 15%; left: 55%; transform: rotate(-15deg); } .ic-54 { top: 95%; left: 90%; transform: rotate(20deg); } 
+        .ic-56 { top: 40%; left: 10%; transform: rotate(10deg); } .ic-57 { top: 25%; left: 95%; transform: rotate(-25deg); } .ic-58 { top: 65%; left: 70%; transform: rotate(15deg); } .ic-59 { top: 45%; left: 40%; transform: rotate(-20deg); } .ic-60 { top: 80%; left: 15%; transform: rotate(35deg); }
+
+        .ic-61 { top: 2%; left: 15%; transform: rotate(12deg); font-size: 2rem; } .ic-62 { top: 18%; left: 40%; transform: rotate(-22deg); font-size: 1.8rem; } .ic-63 { top: 7%; left: 75%; transform: rotate(33deg); font-size: 2.2rem; } .ic-64 { top: 12%; left: 95%; transform: rotate(-10deg); } .ic-65 { top: 22%; left: 5%; transform: rotate(45deg); font-size: 1.5rem; }
+        .ic-66 { top: 35%; left: 20%; transform: rotate(-18deg); } .ic-67 { top: 28%; left: 85%; transform: rotate(27deg); font-size: 2.1rem; } .ic-68 { top: 42%; left: 50%; transform: rotate(-35deg); } .ic-69 { top: 52%; left: 10%; transform: rotate(14deg); font-size: 1.7rem; } .ic-70 { top: 48%; left: 35%; transform: rotate(-8deg); }
+        .ic-71 { top: 58%; left: 65%; transform: rotate(22deg); font-size: 2.3rem; } 
+        
+        /* DESPEJADOS DE LA ZONA DERECHA PARA EVITAR AMONTONAMIENTO */
+        .ic-72 { top: 75%; left: 45%; transform: rotate(-15deg); }
+        
+        .ic-73 { top: 72%; left: 5%; transform: rotate(40deg); font-size: 1.6rem; } .ic-74 { top: 82%; left: 25%; transform: rotate(-25deg); } .ic-75 { top: 75%; left: 50%; transform: rotate(10deg); font-size: 1.9rem; }
+        .ic-76 { top: 88%; left: 75%; transform: rotate(-30deg); } .ic-77 { top: 95%; left: 95%; transform: rotate(18deg); font-size: 2.4rem; } .ic-78 { top: 92%; left: 15%; transform: rotate(-12deg); } .ic-79 { top: 98%; left: 45%; transform: rotate(28deg); font-size: 1.4rem; } .ic-80 { top: 85%; left: 85%; transform: rotate(-5deg); }
+        .ic-81 { top: 3%; left: 50%; transform: rotate(15deg); } .ic-82 { top: 15%; left: 65%; transform: rotate(-20deg); font-size: 1.8rem; } .ic-83 { top: 25%; left: 35%; transform: rotate(25deg); } .ic-84 { top: 38%; left: 5%; transform: rotate(-15deg); font-size: 2.1rem; } .ic-85 { top: 32%; left: 95%; transform: rotate(10deg); }
+        
+        /* DESPEJADOS DE LA ZONA DERECHA PARA EVITAR AMONTONAMIENTO */
+        .ic-86 { top: 25%; left: 45%; transform: rotate(-25deg); font-size: 1.7rem; } 
+        
+        .ic-87 { top: 55%; left: 20%; transform: rotate(30deg); } .ic-88 { top: 62%; left: 45%; transform: rotate(-10deg); font-size: 2.2rem; } .ic-89 { top: 78%; left: 35%; transform: rotate(20deg); } .ic-90 { top: 68%; left: 65%; transform: rotate(-35deg); font-size: 1.5rem; }
+        .ic-91 { top: 85%; left: 5%; transform: rotate(12deg); font-size: 2rem; } .ic-92 { top: 95%; left: 60%; transform: rotate(-18deg); } .ic-93 { top: 75%; left: 20%; transform: rotate(22deg); font-size: 1.6rem; } .ic-94 { top: 88%; left: 55%; transform: rotate(-8deg); } .ic-95 { top: 92%; left: 85%; transform: rotate(27deg); font-size: 2.3rem; }
+        .ic-96 { top: 5%; left: 90%; transform: rotate(-15deg); } .ic-97 { top: 12%; left: 15%; transform: rotate(40deg); font-size: 1.9rem; } .ic-98 { top: 28%; left: 75%; transform: rotate(-25deg); } .ic-99 { top: 42%; left: 65%; transform: rotate(10deg); font-size: 1.4rem; } 
+        
+        /* DESPEJADOS DE LA ZONA DERECHA PARA EVITAR AMONTONAMIENTO */
+        .ic-100 { top: 85%; left: 50%; transform: rotate(-30deg); } 
+        
+        .ic-101 { top: 10%; left: 25%; transform: rotate(18deg); font-size: 2.4rem; } .ic-102 { top: 35%; left: 55%; transform: rotate(-12deg); } .ic-103 { top: 65%; left: 15%; transform: rotate(28deg); font-size: 1.8rem; } .ic-104 { top: 82%; left: 95%; transform: rotate(-5deg); } .ic-105 { top: 20%; left: 90%; transform: rotate(15deg); font-size: 2.1rem; }
+        .ic-106 { top: 50%; left: 25%; transform: rotate(-20deg); } .ic-107 { top: 70%; left: 75%; transform: rotate(25deg); font-size: 1.7rem; } .ic-108 { top: 85%; left: 30%; transform: rotate(-15deg); } .ic-109 { top: 98%; left: 70%; transform: rotate(10deg); font-size: 2.2rem; } .ic-110 { top: 48%; left: 5%; transform: rotate(-25deg); }
+        .ic-111 { top: 60%; left: 30%; transform: rotate(30deg); font-size: 1.5rem; } .ic-112 { top: 72%; left: 55%; transform: rotate(-10deg); } .ic-113 { top: 88%; left: 40%; transform: rotate(20deg); font-size: 2rem; } .ic-114 { top: 15%; left: 8%; transform: rotate(-35deg); } .ic-115 { top: 25%; left: 55%; transform: rotate(12deg); font-size: 1.6rem; }
+        .ic-116 { top: 38%; left: 75%; transform: rotate(-18deg); } .ic-117 { top: 55%; left: 90%; transform: rotate(22deg); font-size: 2.3rem; } 
+        
+        /* DESPEJADOS DE LA ZONA DERECHA PARA EVITAR AMONTONAMIENTO */
+        .ic-118 { top: 15%; left: 50%; transform: rotate(-8deg); } 
+        
+        .ic-119 { top: 78%; left: 60%; transform: rotate(27deg); font-size: 1.9rem; } .ic-120 { top: 92%; left: 50%; transform: rotate(-15deg); }
+
+        /* LÍNEAS ESTILO ROTULADOR PUNTEADO (COMO EN CANVA) */
+        svg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+        .linea-principal { stroke: #333; stroke-width: 3.5; stroke-dasharray: 10, 8; stroke-linecap: round; }
+        .linea-nube { stroke: #333; stroke-width: 2.5; stroke-dasharray: 6, 6; stroke-linecap: round; } 
+
+        .elemento-mapa {
+            position: absolute;
+            transform: translate(-50%, -50%);
+            z-index: 5;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* NODO CENTRAL - FORMA ORGÁNICA TIPO NUBE DE DIBUJO */
+        .centro {
+            background-color: #ffde59; /* Amarillo llamativo de Canva */
+            border-radius: 54% 46% 43% 57% / 51% 43% 57% 49%; /* Forma irregular de nube */
+            border: 4px solid #333; /* Borde rotulador negro */
+            width: 250px; height: 250px;
+            text-align: center;
+            font-size: 1.8em; font-weight: bold; line-height: 1.2;
+            box-shadow: 8px 8px 0px rgba(0, 0, 0, 0.15); /* Sombra de pegatina dura */
+            z-index: 10;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            overflow-wrap: break-word; 
+            word-wrap: break-word;
+        }
+        .centro:hover {
+            transform: translate(-50%, -50%) scale(1.05) rotate(-2deg);
+            box-shadow: 12px 12px 0px rgba(0, 0, 0, 0.2);
+            border-radius: 43% 57% 51% 49% / 57% 43% 46% 54%; /* La forma baila un poco */
+        }
+
+        /* TÍTULOS DE BLOQUE - ESTILO CÓMIC */
+        .titulo-bloque {
+            border: 3px solid #333; /* Rotulador oscuro */
+            border-radius: 255px 15px 225px 15px/15px 225px 15px 255px; /* Efecto mano alzada */
+            padding: 12px 20px;
+            font-weight: bold;
+            font-size: 1.4em;
+            text-align: center;
+            box-shadow: 5px 5px 0px rgba(0,0,0,0.15); /* Sombra sólida */
+            cursor: pointer;
+            z-index: 10;
+            min-width: 200px;
+            transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+            overflow-wrap: break-word; 
+            word-wrap: break-word;
+        }
+        .titulo-bloque:hover {
+            transform: translate(-50%, -50%) scale(1.1) rotate(2deg);
+            box-shadow: 8px 8px 0px rgba(0,0,0,0.2);
+            z-index: 20; 
+        }
+
+        .clic-aqui { font-size: 0.6em; color: #555; display: block; font-family: 'Nunito', sans-serif;}
+
+        /* FONDOS PASTEL PARA LOS TÍTULOS (ESTILO CANVA) */
+        .t-inap { background-color: #ffccbc; color: #333; }
+        .t-ejem { background-color: #b2dfdb; color: #333; }
+        .t-auto { background-color: #c8e6c9; color: #333; }
+        .t-emoc { background-color: #e1bee7; color: #333; }
+        .t-agua { background-color: #b3e5fc; color: #333; }
+        .t-pres { background-color: #fff9c4; color: #333; }
+
+        /* NUBES - ESTILO PEGATINAS A MANO ALZADA */
+        .nube {
+            background: #ffffff;
+            border: 3px solid #333;
+            border-radius: 255px 25px 225px 25px/25px 225px 25px 255px; /* Irregular */
+            padding: 15px 20px;
+            font-size: 1em;
+            text-align: center;
+            width: 180px;
+            box-shadow: 5px 5px 0px rgba(0,0,0,0.12); /* Sombra dura estilo cómic */
+            line-height: 1.3;
+            transition: all 0.3s ease;
+            overflow-wrap: break-word; 
+            word-wrap: break-word;
+        }
+        .nube:hover {
+            transform: translate(-50%, -50%) translateY(-5px) rotate(-2deg);
+            box-shadow: 8px 8px 0px rgba(0,0,0,0.15);
+            z-index: 15;
+        }
+        .nube .num { 
+            display: inline-block; background: #fff; border: 2px solid #333; color: #333; width: 22px; height: 22px; 
+            border-radius: 50%; font-size: 0.8em; font-family: 'Nunito', sans-serif; line-height: 18px; margin-bottom: 5px; font-weight: bold;
+        }
+
+        /* ICONOS - EFECTO PEGATINA 3D */
+        .pegatina { position: absolute; font-size: 2.5rem; filter: drop-shadow(3px 3px 0px rgba(0,0,0,0.15)); z-index: 15; }
+        .tachado { color: #ef5350; position: absolute; font-size: 3rem; z-index: 20; filter: drop-shadow(2px 2px 0px #333); }
+
+        /* MODAL (VENTANITAS) - ESTILO CÓMIC */
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(253, 245, 230, 0.9); z-index: 100; justify-content: center; align-items: center; opacity: 0; transition: opacity 0.3s ease; }
+        .modal.show { opacity: 1; }
+        .modal-contenido { background: white; padding: 40px; border-radius: 20px; border: 4px solid #333; width: 550px; box-shadow: 12px 12px 0px rgba(0,0,0,0.15); position: relative; font-family: 'Nunito', sans-serif; transform: scale(0.8); transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); }
+        .modal.show .modal-contenido { transform: scale(1); }
+        .cerrar { position: absolute; top: 15px; right: 25px; font-size: 35px; cursor: pointer; color: #333; font-family: 'Kalam'; transition: all 0.2s ease;}
+        .cerrar:hover { color: #ef5350; transform: scale(1.2); }
+        
+        /* FUENTES DE CONSULTA: SOLO TEXTO, ABAJO A LA IZQUIERDA */
+        .referencias { 
+            position: absolute; 
+            bottom: 15px; 
+            left: 20px; 
+            font-size: 0.9em; 
+            color: #666; 
+            font-family: 'Nunito', sans-serif; 
+            z-index: 50; 
+        }
+    </style>
+</head>
+<body>
+
+    <div id="lienzo">
+        
+        <div class="decoracion-fondo">
+            <i class="fa-solid fa-apple-whole ic-1"></i> <i class="fa-solid fa-carrot ic-2"></i> <i class="fa-solid fa-fish ic-3"></i> <i class="fa-solid fa-broccoli ic-4"></i> <i class="fa-solid fa-lemon ic-5"></i>
+            <i class="fa-solid fa-egg ic-6"></i> <i class="fa-solid fa-cheese ic-7"></i> <i class="fa-solid fa-bowl-food ic-8"></i> <i class="fa-solid fa-pepper-hot ic-9"></i> <i class="fa-solid fa-glass-water ic-10"></i>
+            <i class="fa-solid fa-heart ic-11"></i> <i class="fa-solid fa-seedling ic-12"></i> <i class="fa-solid fa-leaf ic-13"></i> <i class="fa-solid fa-plate-wheat ic-14"></i> <i class="fa-solid fa-utensils ic-15"></i>
+            <i class="fa-solid fa-bottle-water ic-16"></i> <i class="fa-solid fa-apple-whole ic-17"></i> <i class="fa-solid fa-carrot ic-18"></i> <i class="fa-solid fa-broccoli ic-19"></i> <i class="fa-solid fa-lemon ic-20"></i>
+            <i class="fa-solid fa-fish ic-21"></i> <i class="fa-solid fa-egg ic-22"></i> <i class="fa-solid fa-cheese ic-23"></i> <i class="fa-solid fa-bowl-food ic-24"></i> <i class="fa-solid fa-pepper-hot ic-25"></i>
+            <i class="fa-solid fa-glass-water ic-26"></i> <i class="fa-solid fa-heart ic-27"></i> <i class="fa-solid fa-seedling ic-28"></i> <i class="fa-solid fa-leaf ic-29"></i> <i class="fa-solid fa-plate-wheat ic-30"></i>
+            <i class="fa-solid fa-utensils ic-31"></i> <i class="fa-solid fa-bottle-water ic-32"></i> <i class="fa-solid fa-apple-whole ic-33"></i> <i class="fa-solid fa-carrot ic-34"></i> <i class="fa-solid fa-broccoli ic-35"></i>
+            <i class="fa-solid fa-lemon ic-36"></i> <i class="fa-solid fa-fish ic-37"></i> <i class="fa-solid fa-egg ic-38"></i> <i class="fa-solid fa-cheese ic-39"></i> <i class="fa-solid fa-bowl-food ic-40"></i>
+            <i class="fa-solid fa-pepper-hot ic-41"></i> <i class="fa-solid fa-glass-water ic-42"></i> <i class="fa-solid fa-heart ic-43"></i> <i class="fa-solid fa-seedling ic-44"></i> <i class="fa-solid fa-leaf ic-45"></i>
+            <i class="fa-solid fa-plate-wheat ic-46"></i> <i class="fa-solid fa-utensils ic-47"></i> <i class="fa-solid fa-bottle-water ic-48"></i> <i class="fa-solid fa-apple-whole ic-49"></i> <i class="fa-solid fa-carrot ic-50"></i>
+            <i class="fa-solid fa-broccoli ic-51"></i> <i class="fa-solid fa-lemon ic-52"></i> <i class="fa-solid fa-fish ic-53"></i> <i class="fa-solid fa-egg ic-54"></i> <i class="fa-solid fa-cheese ic-55"></i>
+            <i class="fa-solid fa-bowl-food ic-56"></i> <i class="fa-solid fa-pepper-hot ic-57"></i> <i class="fa-solid fa-glass-water ic-58"></i> <i class="fa-solid fa-heart ic-59"></i> <i class="fa-solid fa-seedling ic-60"></i>
+            
+            <i class="fa-solid fa-leaf ic-61"></i> <i class="fa-solid fa-plate-wheat ic-62"></i> <i class="fa-solid fa-utensils ic-63"></i> <i class="fa-solid fa-bottle-water ic-64"></i> <i class="fa-solid fa-apple-whole ic-65"></i>
+            <i class="fa-solid fa-carrot ic-66"></i> <i class="fa-solid fa-fish ic-67"></i> <i class="fa-solid fa-broccoli ic-68"></i> <i class="fa-solid fa-lemon ic-69"></i> <i class="fa-solid fa-egg ic-70"></i>
+            <i class="fa-solid fa-cheese ic-71"></i> <i class="fa-solid fa-bowl-food ic-72"></i> <i class="fa-solid fa-pepper-hot ic-73"></i> <i class="fa-solid fa-glass-water ic-74"></i> <i class="fa-solid fa-heart ic-75"></i>
+            <i class="fa-solid fa-seedling ic-76"></i> <i class="fa-solid fa-apple-whole ic-77"></i> <i class="fa-solid fa-carrot ic-78"></i> <i class="fa-solid fa-fish ic-79"></i> <i class="fa-solid fa-broccoli ic-80"></i>
+            <i class="fa-solid fa-lemon ic-81"></i> <i class="fa-solid fa-egg ic-82"></i> <i class="fa-solid fa-cheese ic-83"></i> <i class="fa-solid fa-bowl-food ic-84"></i> <i class="fa-solid fa-pepper-hot ic-85"></i>
+            <i class="fa-solid fa-glass-water ic-86"></i> <i class="fa-solid fa-heart ic-87"></i> <i class="fa-solid fa-seedling ic-88"></i> <i class="fa-solid fa-leaf ic-89"></i> <i class="fa-solid fa-plate-wheat ic-90"></i>
+            <i class="fa-solid fa-utensils ic-91"></i> <i class="fa-solid fa-bottle-water ic-92"></i> <i class="fa-solid fa-apple-whole ic-93"></i> <i class="fa-solid fa-carrot ic-94"></i> <i class="fa-solid fa-fish ic-95"></i>
+            <i class="fa-solid fa-broccoli ic-96"></i> <i class="fa-solid fa-lemon ic-97"></i> <i class="fa-solid fa-egg ic-98"></i> <i class="fa-solid fa-cheese ic-99"></i> <i class="fa-solid fa-bowl-food ic-100"></i>
+            <i class="fa-solid fa-pepper-hot ic-101"></i> <i class="fa-solid fa-glass-water ic-102"></i> <i class="fa-solid fa-heart ic-103"></i> <i class="fa-solid fa-seedling ic-104"></i> <i class="fa-solid fa-leaf ic-105"></i>
+            <i class="fa-solid fa-plate-wheat ic-106"></i> <i class="fa-solid fa-utensils ic-107"></i> <i class="fa-solid fa-bottle-water ic-108"></i> <i class="fa-solid fa-apple-whole ic-109"></i> <i class="fa-solid fa-carrot ic-110"></i>
+            <i class="fa-solid fa-fish ic-111"></i> <i class="fa-solid fa-broccoli ic-112"></i> <i class="fa-solid fa-lemon ic-113"></i> <i class="fa-solid fa-egg ic-114"></i> <i class="fa-solid fa-cheese ic-115"></i>
+            <i class="fa-solid fa-bowl-food ic-116"></i> <i class="fa-solid fa-pepper-hot ic-117"></i> <i class="fa-solid fa-glass-water ic-118"></i> <i class="fa-solid fa-heart ic-119"></i> <i class="fa-solid fa-seedling ic-120"></i>
+        </div>
+
+        <svg>
+            <defs>
+                <marker id="punta-flecha" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 0 L 10 5 L 0 10 z" fill="#333" />
+                </marker>
+            </defs>
+
+            <line x1="800" y1="500" x2="400" y2="300" class="linea-principal" /> 
+            <line x1="800" y1="500" x2="1200" y2="300" class="linea-principal" /> 
+            <line x1="800" y1="500" x2="400" y2="700" class="linea-principal" /> 
+            <line x1="800" y1="500" x2="1200" y2="700" class="linea-principal" /> 
+            <line x1="800" y1="500" x2="800" y2="200" class="linea-principal" /> 
+            <line x1="800" y1="500" x2="800" y2="800" class="linea-principal" /> 
+
+            <line x1="400" y1="300" x2="200" y2="150" class="linea-nube" marker-end="url(#punta-flecha)" /> 
+            <line x1="400" y1="300" x2="550" y2="150" class="linea-nube" marker-end="url(#punta-flecha)" /> 
+            <line x1="400" y1="300" x2="200" y2="450" class="linea-nube" marker-end="url(#punta-flecha)" /> 
+            <line x1="400" y1="300" x2="550" y2="450" class="linea-nube" marker-end="url(#punta-flecha)" /> 
+
+            <line x1="1200" y1="300" x2="1050" y2="150" class="linea-nube" marker-end="url(#punta-flecha)" /> 
+            <line x1="1200" y1="300" x2="1400" y2="150" class="linea-nube" marker-end="url(#punta-flecha)" /> 
+            <line x1="1200" y1="300" x2="1050" y2="450" class="linea-nube" marker-end="url(#punta-flecha)" /> 
+            <line x1="1200" y1="300" x2="1400" y2="450" class="linea-nube" marker-end="url(#punta-flecha)" /> 
+
+            <line x1="400" y1="700" x2="250" y2="850" class="linea-nube" marker-end="url(#punta-flecha)" /> 
+            <line x1="400" y1="700" x2="550" y2="850" class="linea-nube" marker-end="url(#punta-flecha)" /> 
+
+            <line x1="1200" y1="700" x2="1050" y2="850" class="linea-nube" marker-end="url(#punta-flecha)" /> 
+            <line x1="1200" y1="700" x2="1350" y2="850" class="linea-nube" marker-end="url(#punta-flecha)" /> 
+
+            <line x1="800" y1="200" x2="800" y2="70" class="linea-nube" marker-end="url(#punta-flecha)" /> 
+            <line x1="800" y1="800" x2="800" y2="930" class="linea-nube" marker-end="url(#punta-flecha)" /> 
+        </svg>
+
+        <div class="elemento-mapa centro" style="left: 800px; top: 500px;">
+            <div style="transform: translateY(-15px);">
+                <i class="fa-solid fa-heart-pulse" style="color: #e91e63;"></i><br>
+                Alimentación Infantil:<br>Nutriendo emociones<br>y vínculos.
+            </div>
+        </div>
+
+        <div class="elemento-mapa titulo-bloque t-inap" style="left: 400px; top: 300px;" onclick="abrirModal('inapetencia')">
+            ¿Y si no quiere comer? <span class="clic-aqui">  Pulsa para ver teoría  </span>
+        </div>
+        <div class="elemento-mapa nube" style="left: 200px; top: 150px;">
+            <i class="fa-solid fa-shield-halved pegatina" style="color:#8d6e63; top: -20px; left: -15px; transform: rotate(-10deg);"></i>
+            <i class="fa-solid fa-bell pegatina" style="color:#f57c00; bottom: -15px; right: -10px; font-size: 2rem; transform: rotate(-20deg);"></i>
+            <span class="num">1</span><br>No come = pide atención.
+        </div>
+        <div class="elemento-mapa nube" style="left: 550px; top: 150px;">
+            <i class="fa-solid fa-hand-holding-heart pegatina" style="color:#e91e63; top: -20px; right: -15px; transform: rotate(15deg);"></i>
+            <span class="num">2</span><br>Paciencia y no forzar.
+        </div>
+        <div class="elemento-mapa nube" style="left: 200px; top: 450px;">
+            <i class="fa-regular fa-clock pegatina" style="color:#ffb300; top: -30px; right: -15px; font-size: 3.5rem;"></i>
+            <span class="num">3</span><br>30 min de espera y sin TV.
+            <i class="fa-solid fa-tv pegatina" style="color:#555; bottom: -15px; right: -15px;"></i>
+            <i class="fa-solid fa-xmark tachado" style="bottom: -15px; right: -15px;"></i>
+        </div>
+        <div class="elemento-mapa nube" style="left: 550px; top: 450px;">
+            <i class="fa-solid fa-carrot pegatina" style="color:#ff7043; top: -20px; left: -15px; transform: rotate(15deg);"></i>
+            <i class="fa-solid fa-xmark tachado" style="top: -15px; left: -10px;"></i>
+            <span class="num">4</span><br>No dar alternativas.
+        </div>
+
+        <div class="elemento-mapa titulo-bloque t-ejem" style="left: 1200px; top: 300px;" onclick="abrirModal('ejemplo')">
+            El ejemplo y las dietas <span class="clic-aqui"> Pulsa para ver teoría </span>
+        </div>
+        <div class="elemento-mapa nube" style="left: 1050px; top: 150px;">
+            <i class="fa-solid fa-people-group pegatina" style="color:#4db6ac; top: -20px; left: -15px;"></i>
+            Efecto Espejo = hábitos compartidos toda la familia.
+        </div>
+        <div class="elemento-mapa nube" style="left: 1400px; top: 150px;">
+            <i class="fa-solid fa-scale-balanced pegatina" style="color:#9e9e9e; bottom: -15px; right: -10px;"></i>
+            Sin restricciones por dieta.
+            <i class="fa-solid fa-xmark tachado" style="bottom: -15px; right: -10px;"></i>
+        </div>
+        <div class="elemento-mapa nube" style="left: 1400px; top: 450px;">
+            <i class="fa-solid fa-bicycle pegatina" style="color:#ef5350; bottom: -15px; right: -25px; transform: rotate(-10deg);"></i>
+            <i class="fa-solid fa-futbol" style="color:#333; font-size:1.8em;"></i><br>Fomenta el juego y deporte.
+        </div>
+        <div class="elemento-mapa nube" style="left: 1050px; top: 450px;">
+            La comida no es un trofeo.
+            <i class="fa-solid fa-trophy pegatina" style="color:#fdd835; top: -20px; right: -10px;"></i>
+            <i class="fa-solid fa-xmark tachado" style="top: -20px; right: -10px;"></i>
+        </div>
+
+        <div class="elemento-mapa titulo-bloque t-auto" style="left: 400px; top: 700px;" onclick="abrirModal('autonomia')">
+            Autonomía y participación <span class="clic-aqui"> Pulsa para ver teoría </span>
+        </div>
+        <div class="elemento-mapa nube" style="left: 250px; top: 850px;">
+            <i class="fa-solid fa-clipboard-list pegatina" style="color:#9e9e9e; top: -20px; left: -15px; transform: rotate(-10deg);"></i>
+            <i class="fa-solid fa-kitchen-set pegatina" style="color:#78909c; bottom: -15px; right: -15px; transform: rotate(15deg);"></i>
+            <span class="num">1</span><br>Cocinar juntos y planificar el menú da seguridad.
+        </div>
+        <div class="elemento-mapa nube" style="left: 550px; top: 850px;">
+            <i class="fa-solid fa-bath pegatina" style="color:#4fc3f7; bottom: -20px; right: -20px; transform: rotate(10deg);"></i>
+            <i class="fa-solid fa-tooth pegatina" style="color:#64b5f6; top: -20px; right: -10px; transform: rotate(20deg);"></i>
+            <span class="num">2</span><br>Desayuno sin prisas tras el aseo = hambre.
+        </div>
+
+        <div class="elemento-mapa titulo-bloque t-emoc" style="left: 1200px; top: 700px;" onclick="abrirModal('emocional')">
+            Hambre Emocional <span class="clic-aqui">Pulsa para ver teoría </span>
+        </div>
+        <div class="elemento-mapa nube" style="left: 1050px; top: 850px;">
+            <i class="fa-solid fa-face-frown-open pegatina" style="color:#5c6bc0; top: -15px; left: -10px; transform: rotate(-15deg);"></i>
+            <i class="fa-solid fa-brain pegatina" style="color:#ab47bc; top: -20px; right: -15px; transform: rotate(-10deg);"></i>
+            <span class="num">1</span><br>Aburrimiento vs Hambre física.
+        </div>
+        <div class="elemento-mapa nube" style="left: 1350px; top: 850px;">
+            <i class="fa-solid fa-band-aid pegatina" style="color:#d4e157; top: -25px; right: -15px; transform: rotate(20deg);"></i>
+            <i class="fa-solid fa-box-open pegatina" style="color:#ffb300; bottom: -15px; left: -15px; transform: rotate(-5deg);"></i>
+            <i class="fa-solid fa-heart-crack" style="color:#ec407a; font-size:1.5em;"></i><br>La comida calma el momento, no la emoción.
+        </div>
+
+        <div class="elemento-mapa titulo-bloque t-agua" style="left: 800px; top: 200px;" onclick="abrirModal('agua')">
+            Fomento del agua <span class="clic-aqui">Pulsa para ver teoría </span>
+        </div>
+        <div class="elemento-mapa nube" style="left: 800px; top: 70px;">
+            <i class="fa-solid fa-glass-water pegatina" style="color:#29b6f6; left: -20px; top: 5px;"></i>
+            <i class="fa-solid fa-bottle-droplet pegatina" style="color:#8d6e63; right: -20px; top: 5px; transform: rotate(15deg);"></i>
+            <i class="fa-solid fa-xmark tachado" style="right: -20px; top: 5px;"></i>
+            Agua = evitar zumos/refrescos.
+        </div>
+
+        <div class="elemento-mapa titulo-bloque t-pres" style="left: 800px; top: 800px;" onclick="abrirModal('presentacion')">
+            Presentación <span class="clic-aqui">Pulsa para ver teoría </span>
+        </div>
+        <div class="elemento-mapa nube" style="left: 800px; top: 930px;">
+            <i class="fa-solid fa-palette pegatina" style="color:#ffca28; bottom: -20px; left: -15px; transform: rotate(-15deg);"></i>
+            <i class="fa-solid fa-eye pegatina" style="color:#42a5f5; bottom: -15px; right: -15px; transform: rotate(10deg);"></i>
+            <i class="fa-solid fa-wand-magic-sparkles pegatina" style="color:#ab47bc; top: -20px; right: -10px; transform: rotate(20deg);"></i>
+            Entra por los ojos = colores y formas
+        </div>
+
+        <div class="referencias">Fuentes: Cap. 4 (manual), Orientaciones Psicopedagógicas y J.L. Gonzalo Marrodán.</div>
+    </div>
+
+    <div class="modal" id="miModal">
+        <div class="modal-contenido">
+            <span class="cerrar" onclick="cerrarModal()">&times;</span>
+            <h2 id="modalTitulo" class="modal-titulo"></h2>
+            <div id="modalCuerpo" class="modal-cuerpo"></div>
+        </div>
+    </div>
+
+    <script>
+        function ajustarEscala() {
+            const lienzo = document.getElementById('lienzo');
+            const escalaX = (window.innerWidth - 40) / 1600; 
+            const escalaY = (window.innerHeight - 40) / 1000; 
+            lienzo.style.transform = `scale(${Math.min(escalaX, escalaY)})`;
+        }
+        window.addEventListener('resize', ajustarEscala);
+        window.addEventListener('load', ajustarEscala);
+
+        const baseDeDatos = {
+            inapetencia: { titulo: "", cuerpo: "A veces, el rechazo a la comida es una señal de que algo no va bien. La clave aquí es ser paciente y no presionar. Es importante eliminar distracciones, como apagar la televisión, esperar unos 30 minutos y, si es necesario, retirar el plato sin ofrecer otras opciones para evitar que se manipule la situación." },
+            ejemplo: { titulo: "", cuerpo: "Los niños aprenden a través de la imitación, como si fueran pequeños espejos. En lugar de ponerles una dieta estricta, es fundamental cambiar los hábitos de toda la familia. Además, la comida nunca debería ser utilizada como un premio o un castigo, porque no es un trofeo. Es mucho más efectivo premiar con atención y fomentar el juego activo." },
+            autonomia: { titulo: "", cuerpo: "Fomentar la autonomía ayuda a que los niños se sientan más cómodos al comer, favoreciendo su autoconcepto y autoestima. Involucrarlos en la elección del menú y en la cocina les da la confianza necesaria para probar nuevos sabores. Además, establecer rutinas previas es fundamental: lavarse antes del desayuno activa el cuerpo y provoca una verdadera sensación de hambre." },
+            emocional: { titulo: "", cuerpo: "Es importante distinguir entre el hambre física y el hambre emocional. Según J.L. Gonzalo Marrodán, la comida no debería de usarse para ocultar emociones incómodas. En lugar de recurrir a los dulces para calmar nuestro malestar, deberíamos escuchar la emoción real dando atención afectiva: escuchar, jugar o abrazar." },
+            agua: { titulo: "", cuerpo: "Es fundamental que el agua sea la bebida principal en todo momento. Es fundamental evitar los zumos y refrescos, ya que están llenos de azúcares innecesarios, pueden hacer que el niño pierda el apetito para las comidas de verdad y contribuyen a la obesidad." },
+            presentacion: { titulo: "", cuerpo: "Prestar atención a la presentación, utilizando colores y formas divertidas, puede convertir incluso los alimentos más rechazados, como las verduras, en algo atractivo y delicioso. Esta es la mejor manera de ayudar a que los más pequeños pierdan el miedo a probar cosas nuevas, de forma natural y sin presiones." }
+        };
+
+        function abrirModal(clave) {
+            document.getElementById('modalTitulo').innerText = baseDeDatos[clave].titulo;
+            document.getElementById('modalCuerpo').innerHTML = baseDeDatos[clave].cuerpo;
+            const modal = document.getElementById('miModal');
+            modal.style.display = 'flex';
+            setTimeout(() => modal.classList.add('show'), 10);
+        }
+        
+        function cerrarModal() { 
+            const modal = document.getElementById('miModal');
+            modal.classList.remove('show');
+            setTimeout(() => modal.style.display = 'none', 300); 
+        }
+    </script>
+</body>
+</html>
